@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none">
+  <rect width="40" height="40" rx="9" fill="#0B0D10"></rect>
+  <path d="M6 21 L13 21 L16 13 L20 28 L24 18 L27 21 L34 21" stroke="#FF5A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+  <text x="52" y="27" font-family="Geist, ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.02em" fill="#0B0D10">DevPulse</text>
+</svg>

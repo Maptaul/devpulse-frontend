@@ -1,39 +1,20 @@
 "use client";
 
-import { refreshAccessToken } from "@/lib/api/client";
-import { useAuthStore } from "@/store/auth.store";
+import { api } from "@/lib/api/client";
+import { useAuthStore } from "@/features/auth/auth.store";
 import { useEffect } from "react";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const { setSession, clearSession, setHydrating } = useAuthStore();
+  const setHydrating = useAuthStore((s) => s.setHydrating);
+  const clearSession = useAuthStore((s) => s.clearSession);
 
   useEffect(() => {
-    const hydrate = async () => {
-      try {
-        const res = await refreshAccessToken();
-        if (res?.data?.accessToken) {
-          const payload = parseJwt(res.data.accessToken);
-          if (payload) {
-            setSession(
-              {
-                id: payload.id,
-                name: payload.name,
-                email: payload.email,
-                role: payload.role,
-              },
-              res.data.accessToken,
-            );
-          }
-        }
-      } catch {
-        clearSession();
-      } finally {
-        setHydrating(false);
-      }
-    };
-
-    hydrate();
-  }, [setSession, clearSession, setHydrating]);
+    (async () => {
+      const ok = await api.refresh();
+      if (!ok) clearSession();
+      setHydrating(false);
+    })();
+  }, [clearSession, setHydrating]);
 
   return <>{children}</>;
 }

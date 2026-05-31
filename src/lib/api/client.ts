@@ -108,7 +108,6 @@ async function tryRefresh(): Promise<boolean> {
       const token =
         json?.data?.token ?? json?.data?.accessToken ?? json?.token ?? null;
       if (!token) return false;
-      const user = (json?.data?.user as Parameters<typeof useAuthStore.getState>[0] extends never ? never : never) ?? undefined;
       useAuthStore.getState().setToken(token);
       // If the refresh response also includes the user, hydrate it.
       const maybeUser = (json?.data as { user?: import("@/types").User } | undefined)?.user;

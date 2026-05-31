@@ -1,13 +1,14 @@
 "use client";
 
 import { ROUTES } from "@/lib/constants/routes";
-import { useAuthStore, UserRole } from "@/store/auth.store";
+import { useAuthStore } from "@/features/auth/auth.store";
+import type { Role } from "@/types";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 type Props = {
   children: React.ReactNode;
-  requiredRole?: UserRole;
+  requiredRole?: Role;
 };
 
 export function ProtectedRoute({ children, requiredRole }: Props) {

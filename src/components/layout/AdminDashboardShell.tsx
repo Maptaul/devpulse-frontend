@@ -2,9 +2,9 @@
 
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { Button } from "@/components/ui/Button";
-import { apiRequest } from "@/lib/api/client";
+import { api } from "@/lib/api/client";
 import { ROUTES } from "@/lib/constants/routes";
-import { useAuthStore } from "@/store/auth.store";
+import { useAuthStore } from "@/features/auth/auth.store";
 import {
   Bell,
   LayoutDashboard,
@@ -45,7 +45,7 @@ export function AdminDashboardShell({
 
   const handleLogout = async () => {
     try {
-      await apiRequest("/api/auth/logout", { method: "POST" });
+      await api.post("/api/auth/logout");
     } catch {
       // ignore logout errors
     } finally {
@@ -69,7 +69,9 @@ export function AdminDashboardShell({
                   <Shield className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">DevPulse</p>
+                  <p className="text-sm font-semibold text-slate-900">
+                    DevPulse
+                  </p>
                   <p className="text-xs text-slate-500">Admin Console</p>
                 </div>
               </Link>
@@ -99,7 +101,11 @@ export function AdminDashboardShell({
             </nav>
 
             <div className="border-t border-slate-200 p-4">
-              <Button variant="outline" className="w-full" onClick={handleLogout}>
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={handleLogout}
+              >
                 <LogOut className="h-4 w-4" />
                 Logout
               </Button>
@@ -156,7 +162,11 @@ export function AdminDashboardShell({
             </nav>
 
             <div className="mt-4 border-t border-slate-200 pt-4">
-              <Button variant="outline" className="w-full" onClick={handleLogout}>
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={handleLogout}
+              >
                 <LogOut className="h-4 w-4" />
                 Logout
               </Button>
@@ -180,7 +190,9 @@ export function AdminDashboardShell({
                     <h1 className="text-base font-semibold text-slate-900 sm:text-lg">
                       {pageTitle}
                     </h1>
-                    <p className="text-xs text-slate-500">Maintainer workspace</p>
+                    <p className="text-xs text-slate-500">
+                      Maintainer workspace
+                    </p>
                   </div>
                 </div>
 
@@ -196,8 +208,12 @@ export function AdminDashboardShell({
                     <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-orange-500" />
                   </Button>
                   <div className="hidden rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 sm:block">
-                    <p className="text-xs font-semibold text-slate-700">{user?.name}</p>
-                    <p className="text-[11px] text-slate-500 capitalize">{user?.role}</p>
+                    <p className="text-xs font-semibold text-slate-700">
+                      {user?.name}
+                    </p>
+                    <p className="text-[11px] text-slate-500 capitalize">
+                      {user?.role}
+                    </p>
                   </div>
                 </div>
               </div>

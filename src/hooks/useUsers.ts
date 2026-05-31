@@ -1,18 +1,14 @@
 "use client";
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAuthStore } from "@/store/auth.store";
-import {
-  getUsersApi,
-  getUserByIdApi,
-  deleteUserApi,
-} from "@/features/users/users.api";
+import { useAuthStore } from "@/features/auth/auth.store";
+import { usersApi } from "@/features/users/users.api";
 
 export function useUsers() {
   const { accessToken } = useAuthStore();
   return useQuery({
     queryKey: ["users"],
-    queryFn: () => getUsersApi(accessToken!),
+    queryFn: () => usersApi.list(),
     enabled: !!accessToken,
   });
 }
@@ -21,7 +17,7 @@ export function useUser(id: number | string) {
   const { accessToken } = useAuthStore();
   return useQuery({
     queryKey: ["users", id],
-    queryFn: () => getUserByIdApi(id, accessToken!),
+    queryFn: () => usersApi.get(Number(id)),
     enabled: !!id && !!accessToken,
   });
 }
@@ -30,7 +26,7 @@ export function useDeleteUser() {
   const { accessToken } = useAuthStore();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: number | string) => deleteUserApi(id, accessToken!),
+    mutationFn: (id: number | string) => usersApi.remove(Number(id)),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["users"] }),
   });
 }

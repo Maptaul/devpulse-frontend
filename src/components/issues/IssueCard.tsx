@@ -11,7 +11,7 @@ import { IssueTypeBadge } from "./IssueTypeBadge";
 type Props = { issue: Issue };
 
 export function IssueCard({ issue }: Props) {
-  const date = new Date(issue.createdAt).toLocaleDateString("en-US", {
+  const date = new Date(issue.created_at).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",

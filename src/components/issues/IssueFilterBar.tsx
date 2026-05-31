@@ -1,8 +1,14 @@
 "use client";
 
-import { Select } from "@/components/ui/Select";
 import { IssueStatus, IssueType } from "@/types";
 import { Filter, SortAsc } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/Select";
 
 type Filters = {
   type: IssueType | "";
@@ -25,47 +31,62 @@ export function IssueFilterBar({ filters, onChange, total }: Props) {
       </div>
 
       <Select
-        options={[
-          { label: "All types", value: "" },
-          { label: "Bug", value: "bug" },
-          { label: "Feature", value: "feature_request" },
-        ]}
-        value={filters.type}
-        onChange={(e) =>
-          onChange({ ...filters, type: e.target.value as IssueType | "" })
+        value={filters.type || "all"}
+        onValueChange={(value) =>
+          onChange({
+            ...filters,
+            type: value === "all" ? "" : (value as IssueType),
+          })
         }
-        className="w-40"
-      />
+      >
+        <SelectTrigger className="w-40">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="all">All types</SelectItem>
+          <SelectItem value="bug">Bug</SelectItem>
+          <SelectItem value="feature_request">Feature</SelectItem>
+        </SelectContent>
+      </Select>
 
       <Select
-        options={[
-          { label: "All statuses", value: "" },
-          { label: "Open", value: "open" },
-          { label: "In Progress", value: "in_progress" },
-          { label: "Resolved", value: "resolved" },
-        ]}
-        value={filters.status}
-        onChange={(e) =>
-          onChange({ ...filters, status: e.target.value as IssueStatus | "" })
+        value={filters.status || "all"}
+        onValueChange={(value) =>
+          onChange({
+            ...filters,
+            status: value === "all" ? "" : (value as IssueStatus),
+          })
         }
-        className="w-44"
-      />
+      >
+        <SelectTrigger className="w-44">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="all">All statuses</SelectItem>
+          <SelectItem value="open">Open</SelectItem>
+          <SelectItem value="in_progress">In Progress</SelectItem>
+          <SelectItem value="resolved">Resolved</SelectItem>
+        </SelectContent>
+      </Select>
 
       <div className="ml-auto flex items-center gap-1.5 text-sm text-[var(--fg-3)]">
         <SortAsc className="h-4 w-4" />
       </div>
 
       <Select
-        options={[
-          { label: "Newest first", value: "newest" },
-          { label: "Oldest first", value: "oldest" },
-        ]}
         value={filters.sort}
-        onChange={(e) =>
-          onChange({ ...filters, sort: e.target.value as "newest" | "oldest" })
+        onValueChange={(value) =>
+          onChange({ ...filters, sort: value as "newest" | "oldest" })
         }
-        className="w-36"
-      />
+      >
+        <SelectTrigger className="w-36">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="newest">Newest first</SelectItem>
+          <SelectItem value="oldest">Oldest first</SelectItem>
+        </SelectContent>
+      </Select>
 
       {total !== undefined && (
         <span className="ml-auto text-sm text-[var(--fg-3)]">

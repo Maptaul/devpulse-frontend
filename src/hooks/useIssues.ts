@@ -1,15 +1,11 @@
 "use client";
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAuthStore } from "@/store/auth.store";
+import { issuesApi } from "@/features/issues/issues.api";
 import {
-  getIssuesApi,
-  getIssueByIdApi,
-  createIssueApi,
-  updateIssueApi,
-  deleteIssueApi,
-} from "@/features/issues/issues.api";
-import { IssueInput, IssueEditInput } from "@/lib/validations/issue.schemas";
+  CreateIssueInput,
+  UpdateIssueInput,
+} from "@/features/issues/issues.schemas";
 import { IssueStatus, IssueType } from "@/types";
 
 type IssueFilters = {
@@ -18,41 +14,36 @@ type IssueFilters = {
 };
 
 export function useIssues(filters?: IssueFilters) {
-  const { accessToken } = useAuthStore();
   return useQuery({
     queryKey: ["issues", filters],
     queryFn: () =>
-      getIssuesApi(accessToken, {
-        type: filters?.type || undefined,
-        status: filters?.status || undefined,
+      issuesApi.list({
+        type: filters?.type || "all",
+        status: filters?.status || "all",
       }),
   });
 }
 
 export function useIssue(id: number | string) {
-  const { accessToken } = useAuthStore();
   return useQuery({
     queryKey: ["issues-detail", id],
-    queryFn: () => getIssueByIdApi(id, accessToken),
+    queryFn: () => issuesApi.get(Number(id)),
     enabled: !!id,
   });
 }
 
 export function useCreateIssue() {
-  const { accessToken } = useAuthStore();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: IssueInput) => createIssueApi(body, accessToken!),
+    mutationFn: (body: CreateIssueInput) => issuesApi.create(body),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["issues"] }),
   });
 }
 
 export function useUpdateIssue(id: number | string) {
-  const { accessToken } = useAuthStore();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: Partial<IssueEditInput>) =>
-      updateIssueApi(id, body, accessToken!),
+    mutationFn: (body: UpdateIssueInput) => issuesApi.update(Number(id), body),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["issues"] });
       qc.invalidateQueries({ queryKey: ["issues-detail", id] });
@@ -61,10 +52,9 @@ export function useUpdateIssue(id: number | string) {
 }
 
 export function useDeleteIssue() {
-  const { accessToken } = useAuthStore();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: number | string) => deleteIssueApi(id, accessToken!),
+    mutationFn: (id: number | string) => issuesApi.remove(Number(id)),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["issues"] }),
   });
 }

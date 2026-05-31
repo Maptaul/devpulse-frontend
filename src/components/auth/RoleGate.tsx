@@ -1,9 +1,10 @@
 "use client";
 
-import { useAuthStore, UserRole } from "@/store/auth.store";
+import { useAuthStore } from "@/features/auth/auth.store";
+import type { Role } from "@/types";
 
 type Props = {
-  role: UserRole;
+  role: Role;
   children: React.ReactNode;
   fallback?: React.ReactNode;
 };

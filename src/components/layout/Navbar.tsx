@@ -1,13 +1,13 @@
 "use client";
 
 import { ROUTES } from "@/lib/constants/routes";
-import { useAuthStore } from "@/store/auth.store";
+import { useAuthStore } from "@/features/auth/auth.store";
 import { Zap, LogOut, User, LayoutDashboard, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "../ui/Button";
-import { apiRequest } from "@/lib/api/client";
+import { api } from "@/lib/api/client";
 
 export function Navbar() {
   const { user, isAuthenticated, clearSession } = useAuthStore();
@@ -16,7 +16,7 @@ export function Navbar() {
 
   const handleLogout = async () => {
     try {
-      await apiRequest("/api/auth/logout", { method: "POST" });
+      await api.post("/api/auth/logout");
     } catch {
       // ignore logout errors
     } finally {
